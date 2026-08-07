@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Ondae | Plan Gestión 360 para Negocios Locales en Querétaro</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <!-- AOS (Animaciones al Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Swiper.js CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Outfit', 'sans-serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        mint: { light: '#E6F4F1', DEFAULT: '#3B9B85', dark: '#2E7C6B' },
+                        coral: { light: '#FFF0EB', DEFAULT: '#E07A5F', dark: '#C86347' },
+                        lavender: { light: '#F3F0FF', DEFAULT: '#7C3AED', dark: '#6D28D9' },
+                        ink: { DEFAULT: '#26303D', muted: '#6B7686' },
+                    },
+                    boxShadow: {
+                        soft: '0 10px 30px rgba(38, 48, 61, 0.06)',
+                        card: '0 20px 45px rgba(38, 48, 61, 0.08)',
+                        glow: '0 0 0 1px rgba(59,155,133,0.15), 0 25px 60px -15px rgba(59,155,133,0.35)',
+                    },
+                    animation: {
+                        'float-slow': 'float 6s ease-in-out infinite',
+                        'shine': 'shine 3.5s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        shine: {
+                            '0%': { backgroundPosition: '-200% center' },
+                            '100%': { backgroundPosition: '200% center' },
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { -webkit-font-smoothing: antialiased; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3B9B85 0%, #2E7C6B 100%);
+            box-shadow: 0 8px 20px -4px rgba(59, 155, 133, 0.4);
+            transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s cubic-bezier(0.4,0,0.2,1), background-position 0.3s;
+            background-size: 140% 140%;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.015);
+            box-shadow: 0 14px 30px -6px rgba(59, 155, 133, 0.5);
+            background-position: 100% 0%;
+        }
+        .btn-primary:active { transform: translateY(-1px) scale(0.99); }
+
+        .btn-secondary {
+            transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+        .btn-secondary:hover {
+            background-color: #E9E3FF;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 22px -6px rgba(124, 58, 237, 0.3);
+        }
+
+        .feature-card, .card-problem {
+            transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), box-shadow 0.35s cubic-bezier(0.4,0,0.2,1), border-color 0.35s;
+        }
+        .feature-card:hover, .card-problem:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 45px rgba(38, 48, 61, 0.08);
+            border-color: transparent;
+        }
+
+        .pricing-shine {
+            position: relative;
+            border: 1px solid transparent;
+            background:
+                linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(120deg, #3B9B85, #7C3AED 45%, #E07A5F 80%, #3B9B85) border-box;
+            background-size: 100% 100%, 300% 100%;
+            animation: shine 6s linear infinite;
+        }
+        @keyframes shine {
+            0% { background-position: 0 0, 0% 0; }
+            100% { background-position: 0 0, 300% 0; }
+        }
+
+        .whatsapp-float {
+            transition: transform 0.3s cubic-bezier(0.4,0,0.2,1), box-shadow 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1) translateY(-2px); }
+
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -4px;
+            width: 0%;
+            height: 2px;
+            background: #3B9B85;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+        }
+
+        .proyectos-swiper .swiper-pagination-bullet {
+            background: #3B9B85;
+            opacity: 0.3;
+            width: 9px;
+            height: 9px;
+        }
+        .proyectos-swiper .swiper-pagination-bullet-active {
+            opacity: 1;
+            width: 22px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body class="bg-white text-ink font-sans antialiased overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 w-full z-[1000] bg-white/85 backdrop-blur-md border-b border-gray-100 px-[5%] py-4 flex items-center justify-between">
+        <div class="font-display text-2xl font-800 tracking-tight text-ink">Ondae<span class="text-mint">.</span></div>
+        <ul class="hidden md:flex gap-8 list-none">
+            <li><a href="#inicio" class="nav-link text-ink font-semibold text-[0.95rem] hover:text-mint transition-colors">Inicio</a></li>
+            <li><a href="#servicios" class="nav-link text-ink font-semibold text-[0.95rem] hover:text-mint transition-colors">Gestión 360</a></li>
+            <li><a href="#precios" class="nav-link text-ink font-semibold text-[0.95rem] hover:text-mint transition-colors">Inversión</a></li>
+            <li><a href="#garantia" class="nav-link text-ink font-semibold text-[0.95rem] hover:text-mint transition-colors">Condiciones</a></li>
+        </ul>
+        <a href="https://wa.me/5214425992262?text=Hola%20Ondae,%20me%20interesa%20el%20Plan%20Gestión%20360" target="_blank"
+           class="btn-primary inline-flex items-center gap-2 text-white font-bold text-sm px-5 py-3 rounded-full">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Contactar
+        </a>
+    </nav>
+
+    <!-- HERO -->
+    <section id="inicio"
+        class="px-[5%] pt-40 pb-20 grid grid-cols-1 md:grid-cols-2 gap-16 items-center
+               bg-[radial-gradient(circle_at_top_right,#E6F4F1,transparent_40%),radial-gradient(circle_at_bottom_left,#F3F0FF,transparent_40%)]">
+        <div data-aos="fade-right">
+            <span class="inline-block bg-coral-light text-coral-dark px-4 py-1.5 rounded-full text-sm font-bold mb-6">
+                📍 Exclusivo para Querétaro
+            </span>
+            <h1 class="font-display text-[2.5rem] md:text-[3.4rem] leading-[1.1] font-800 tracking-tight mb-6">
+                Digitaliza tu restaurante sin complicaciones ni comisiones.
+            </h1>
+            <p class="text-lg text-ink-muted mb-10 max-w-lg">
+                Obtén un sitio web propio, menú interactivo con información nutricional, panel de reservas en tiempo real y mantenimiento de redes sociales en un solo paquete.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4">
+                <a href="https://wa.me/5214425992262?text=Hola%20Ondae,%20quiero%20agendar%20una%20demo%20del%20Plan%20Gestión%20360" target="_blank"
+                   class="btn-primary inline-flex items-center justify-center gap-2 text-white font-bold px-7 py-4 rounded-full">
+                    Agendar Demo Gratis
+                </a>
+                <a href="#precios"
+                   class="btn-secondary inline-flex items-center justify-center gap-2 bg-lavender-light text-lavender-dark font-bold px-7 py-4 rounded-full">
+                    Ver Precios
+                </a>
+            </div>
+        </div>
+
+        <div data-aos="fade-left" class="relative">
+            <div class="glass-card animate-float-slow rounded-[24px] shadow-card border border-gray-100 p-8">
+                <div class="flex gap-2 mb-6">
+                    <span class="w-3 h-3 rounded-full bg-[#FF5F56]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#FFBD2E]"></span>
+                    <span class="w-3 h-3 rounded-full bg-[#27C93F]"></span>
+                </div>
+                <div class="bg-mint-light rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-white/70 backdrop-blur-sm flex items-center justify-center shadow-soft">
+                        <i data-lucide="utensils" class="w-7 h-7 text-mint-dark"></i>
+                    </div>
+                    <h3 class="font-display font-700 text-lg mb-2">Dashboard de Reservas en Vivo</h3>
+                    <p class="text-sm text-ink-muted">Sin comisiones por platillo o reserva. Tu información directa a Google Sheets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROBLEMAS -->
+    <section class="px-[5%] py-20 bg-[#FAF9F6] text-center">
+        <div class="max-w-xl mx-auto mb-14" data-aos="fade-up">
+            <h2 class="font-display text-3xl md:text-4xl font-800 mb-3">¿Detectas estos problemas en tu negocio?</h2>
+            <p class="text-ink-muted">Resolvemos los mayores obstáculos digitales en la gastronomía actual.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="card-problem bg-white p-10 rounded-[20px] shadow-soft border border-gray-100 text-left" data-aos="fade-up" data-aos-delay="100">
+                <div class="w-[50px] h-[50px] rounded-xl flex items-center justify-center mb-6 bg-coral-light text-coral-dark">
+                    <i data-lucide="calculator" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-700 text-lg">Pérdida de clientes Fitness/Saludables</h3>
+                <p class="text-ink-muted text-[0.95rem] mt-2">El público actual exige conocer las calorías y macros antes de elegir dónde comer.</p>
+            </div>
+            <div class="card-problem bg-white p-10 rounded-[20px] shadow-soft border border-gray-100 text-left" data-aos="fade-up" data-aos-delay="200">
+                <div class="w-[50px] h-[50px] rounded-xl flex items-center justify-center mb-6 bg-lavender-light text-lavender-dark">
+                    <i data-lucide="calendar-x" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-700 text-lg">Caos con las Reservas Manuales</h3>
+                <p class="text-ink-muted text-[0.95rem] mt-2">Perder mensajes en WhatsApp o usar libreta causa dobles reservas y desatención.</p>
+            </div>
+            <div class="card-problem bg-white p-10 rounded-[20px] shadow-soft border border-gray-100 text-left" data-aos="fade-up" data-aos-delay="300">
+                <div class="w-[50px] h-[50px] rounded-xl flex items-center justify-center mb-6 bg-[#EBF8FF] text-[#3182CE]">
+                    <i data-lucide="hash" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-700 text-lg">Redes Sociales Abandonadas</h3>
+                <p class="text-ink-muted text-[0.95rem] mt-2">Falta de tiempo operativo para mantener la presencia constante de la marca en Instagram/Facebook.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section id="como-funciona" class="px-[5%] py-24">
+        <div class="text-center max-w-xl mx-auto mb-16" data-aos="fade-up">
+            <span class="inline-block bg-lavender-light text-lavender-dark px-4 py-1.5 rounded-full text-sm font-bold mb-4">
+                Nuestro Proceso
+            </span>
+            <h2 class="font-display text-3xl md:text-4xl font-800 mb-3">Cómo funciona trabajar con Ondae</h2>
+            <p class="text-ink-muted">Un proceso claro, sin sorpresas, de la primera llamada al día de tu lanzamiento.</p>
+        </div>
+
+        <!-- Timeline de proceso comercial -->
+        <div class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-24">
+            <div class="relative" data-aos="fade-up" data-aos-delay="0">
+                <div class="bg-white p-8 rounded-[20px] border border-gray-100 shadow-soft h-full">
+                    <div class="w-12 h-12 rounded-full bg-mint-light text-mint-dark font-display font-800 flex items-center justify-center mb-5">1</div>
+                    <h3 class="font-display font-700 text-lg mb-2">Contacto y diagnóstico</h3>
+                    <p class="text-ink-muted text-sm">Platicamos sobre tu restaurante y detectamos qué necesitas primero: web, reservas, menú o redes.</p>
+                </div>
+            </div>
+            <div class="relative" data-aos="fade-up" data-aos-delay="100">
+                <div class="bg-white p-8 rounded-[20px] border border-gray-100 shadow-soft h-full">
+                    <div class="w-12 h-12 rounded-full bg-coral-light text-coral-dark font-display font-800 flex items-center justify-center mb-5">2</div>
+                    <h3 class="font-display font-700 text-lg mb-2">Propuesta a medida</h3>
+                    <p class="text-ink-muted text-sm">Te mostramos el plan, tiempos y costos exactos antes de que decidas. Sin letras chiquitas.</p>
+                </div>
+            </div>
+            <div class="relative" data-aos="fade-up" data-aos-delay="200">
+                <div class="bg-white p-8 rounded-[20px] border border-gray-100 shadow-soft h-full">
+                    <div class="w-12 h-12 rounded-full bg-lavender-light text-lavender-dark font-display font-800 flex items-center justify-center mb-5">3</div>
+                    <h3 class="font-display font-700 text-lg mb-2">Implementación</h3>
+                    <p class="text-ink-muted text-sm">Construimos tu web, tu sistema de reservas y tu menú digital mientras tú sigues operando normal.</p>
+                </div>
+            </div>
+            <div class="relative" data-aos="fade-up" data-aos-delay="300">
+                <div class="bg-white p-8 rounded-[20px] border border-gray-100 shadow-soft h-full">
+                    <div class="w-12 h-12 rounded-full bg-[#EBF8FF] text-[#3182CE] font-display font-800 flex items-center justify-center mb-5">4</div>
+                    <h3 class="font-display font-700 text-lg mb-2">Lanzamiento y acompañamiento</h3>
+                    <p class="text-ink-muted text-sm">Publicamos todo y seguimos dándole mantenimiento a tus redes y reportes cada semana.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flujo del sistema de reservas -->
+        <div class="max-w-4xl mx-auto text-center mb-12" data-aos="fade-up">
+            <h3 class="font-display text-2xl md:text-3xl font-800 mb-3">Así funciona tu sistema de reservas</h3>
+            <p class="text-ink-muted">Sin apps de terceros ni comisiones por reserva. Todo corre directo hacia ti.</p>
+        </div>
+
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-center md:items-stretch justify-center gap-4" data-aos="fade-up">
+
+            <div class="bg-white rounded-[20px] border border-gray-100 shadow-soft p-6 w-full md:w-1/4 text-center">
+                <i data-lucide="mouse-pointer-click" class="w-7 h-7 text-mint-dark mx-auto mb-3"></i>
+                <h4 class="font-display font-700 text-base mb-1">1. Cliente reserva</h4>
+                <p class="text-ink-muted text-sm">Desde tu página web o tu apartado de reservas.</p>
+            </div>
+
+            <div class="flex items-center justify-center text-gray-300 rotate-90 md:rotate-0">
+                <i data-lucide="arrow-right" class="w-6 h-6"></i>
+            </div>
+
+            <div class="bg-white rounded-[20px] border border-gray-100 shadow-soft p-6 w-full md:w-1/4 text-center">
+                <i data-lucide="workflow" class="w-7 h-7 text-coral-dark mx-auto mb-3"></i>
+                <h4 class="font-display font-700 text-base mb-1">2. Se registra sola</h4>
+                <p class="text-ink-muted text-sm">La reserva se guarda automáticamente, sin que nadie la capture a mano.</p>
+            </div>
+
+            <div class="flex items-center justify-center text-gray-300 rotate-90 md:rotate-0">
+                <i data-lucide="arrow-right" class="w-6 h-6"></i>
+            </div>
+
+            <div class="bg-white rounded-[20px] border border-gray-100 shadow-soft p-6 w-full md:w-1/4 text-center">
+                <i data-lucide="table" class="w-7 h-7 text-lavender-dark mx-auto mb-3"></i>
+                <h4 class="font-display font-700 text-base mb-1">3. Llega a tu Google Sheets</h4>
+                <p class="text-ink-muted text-sm">Toda la información viaja directo a tu hoja, ordenada y lista.</p>
+            </div>
+
+            <div class="flex items-center justify-center text-gray-300 rotate-90 md:rotate-0">
+                <i data-lucide="arrow-right" class="w-6 h-6"></i>
+            </div>
+
+            <div class="bg-white rounded-[20px] border border-gray-100 shadow-soft p-6 w-full md:w-1/4 text-center">
+                <i data-lucide="eye" class="w-7 h-7 text-[#3182CE] mx-auto mb-3"></i>
+                <h4 class="font-display font-700 text-base mb-1">4. Tú la consultas</h4>
+                <p class="text-ink-muted text-sm">Desde tu Dashboard o tu hoja, en tiempo real, sin comisiones.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- PLAN GESTIÓN 360 -->
+    <section id="servicios" class="px-[5%] py-24">
+        <div class="text-center max-w-xl mx-auto mb-14" data-aos="fade-up">
+            <span class="inline-block bg-coral-light text-coral-dark px-4 py-1.5 rounded-full text-sm font-bold mb-4">Solución Integral</span>
+            <h2 class="font-display text-3xl md:text-4xl font-800 mb-3">Plan Gestión 360 de Ondae</h2>
+            <p class="text-ink-muted">Todo lo que incluye tu paquete mensual completo.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="feature-card p-8 rounded-[20px] border border-gray-100 bg-white" data-aos="fade-up">
+                <i data-lucide="globe" class="w-7 h-7 text-mint-dark mb-4"></i>
+                <h3 class="font-display font-700 text-lg">Página Web Propia</h3>
+                <p class="text-ink-muted text-[0.9rem] mt-2">Alojada en GitHub Pages de alta velocidad, optimizada para celulares y con dominio propio.</p>
+            </div>
+            <div class="feature-card p-8 rounded-[20px] border border-gray-100 bg-white" data-aos="fade-up" data-aos-delay="100">
+                <i data-lucide="line-chart" class="w-7 h-7 text-coral-dark mb-4"></i>
+                <h3 class="font-display font-700 text-lg">Reservas + Dashboard</h3>
+                <p class="text-ink-muted text-[0.9rem] mt-2">Registro automático a Google Sheets y panel exclusivo para consultar reservas en tiempo real.</p>
+            </div>
+            <div class="feature-card p-8 rounded-[20px] border border-gray-100 bg-white" data-aos="fade-up" data-aos-delay="200">
+                <i data-lucide="heart-pulse" class="w-7 h-7 text-lavender-dark mb-4"></i>
+                <h3 class="font-display font-700 text-lg">Menú Nutricional Interactivo</h3>
+                <p class="text-ink-muted text-[0.9rem] mt-2">Filtros desplegables para mostrar calorías, proteínas, carbohidratos y alérgenos por platillo.</p>
+            </div>
+            <div class="feature-card p-8 rounded-[20px] border border-gray-100 bg-white" data-aos="fade-up" data-aos-delay="300">
+                <i data-lucide="share-2" class="w-7 h-7 text-[#3182CE] mb-4"></i>
+                <h3 class="font-display font-700 text-lg">Mantenimiento de Redes</h3>
+                <p class="text-ink-muted text-[0.9rem] mt-2">Publicación regular de contenido y gestión básica operativa para mantener vivas tus páginas.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARRUSEL DE PROYECTOS -->
+    <section id="proyectos" class="px-[5%] py-24 bg-[#FAF9F6]">
+        <div class="text-center max-w-xl mx-auto mb-14" data-aos="fade-up">
+            <span class="inline-block bg-mint-light text-mint-dark px-4 py-1.5 rounded-full text-sm font-bold mb-4">
+                Nuestro Trabajo
+            </span>
+            <h2 class="font-display text-3xl md:text-4xl font-800 mb-3">Lo que construimos para restaurantes como el tuyo</h2>
+            <p class="text-ink-muted">Un vistazo a las piezas que forman parte del Plan Gestión 360.</p>
+        </div>
+
+        <div class="swiper proyectos-swiper max-w-6xl mx-auto pb-14" data-aos="fade-up">
+            <div class="swiper-wrapper">
+
+                <!-- Tarjeta 1 -->
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white rounded-2xl border border-gray-100 shadow-soft overflow-hidden h-full flex flex-col">
+                        <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+                             alt="Menú digital nutricional" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-display font-700 text-lg mb-1">Menú Digital Nutricional</h3>
+                            <p class="text-ink-muted text-sm">Calorías, macros y alérgenos visibles por platillo.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2 -->
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white rounded-2xl border border-gray-100 shadow-soft overflow-hidden h-full flex flex-col">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80"
+                             alt="Dashboard de reservas en vivo" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-display font-700 text-lg mb-1">Dashboard de Reservas en Vivo</h3>
+                            <p class="text-ink-muted text-sm">Control en tiempo real, sin comisiones por reserva.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3 -->
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white rounded-2xl border border-gray-100 shadow-soft overflow-hidden h-full flex flex-col">
+                        <img src="https://images.unsplash.com/photo-1611262588024-d12430b98920?auto=format&fit=crop&w=800&q=80"
+                             alt="Gestión de redes sociales" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-display font-700 text-lg mb-1">Gestión de Redes Sociales</h3>
+                            <p class="text-ink-muted text-sm">Contenido constante para mantener tu marca activa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4 -->
+                <div class="swiper-slide h-auto">
+                    <div class="bg-white rounded-2xl border border-gray-100 shadow-soft overflow-hidden h-full flex flex-col">
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=800&q=80"
+                             alt="Sitios web responsivos" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <h3 class="font-display font-700 text-lg mb-1">Sitios Web Responsivos</h3>
+                            <p class="text-ink-muted text-sm">Rápidos y optimizados para celular, tablet y escritorio.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="swiper-pagination mt-6"></div>
+        </div>
+    </section>
+
+    <!-- PRECIOS -->
+    <section id="precios" class="px-[5%] py-24 bg-gradient-to-b from-[#FAF9F6] to-white">
+        <div class="text-center max-w-xl mx-auto mb-14" data-aos="fade-up">
+            <h2 class="font-display text-3xl md:text-4xl font-800 mb-3">Estructura de Inversión</h2>
+            <p class="text-ink-muted">Elige el nivel de acompañamiento que necesita tu restaurante.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 max-w-6xl mx-auto items-start">
+
+            <!-- PLAN INICIAL -->
+            <div class="bg-white rounded-[24px] border border-gray-100 shadow-soft p-8 flex flex-col h-full" data-aos="fade-up" data-aos-delay="0">
+                <p class="font-display font-700 text-lg mb-1">Plan Inicial</p>
+                <p class="text-ink-muted text-sm mb-6">Presencia web activa y contacto directo.</p>
+
+                <div class="font-display text-4xl font-800 mb-1">
+                    $2,000 <span class="text-base text-ink-muted font-medium">MXN / mes</span>
+                </div>
+                <p class="text-ink-muted text-xs mb-6">Sin permanencia forzosa</p>
+
+                <ul class="text-left flex-1 space-y-3 mb-8 text-sm">
+                    <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>Sitio web de 1 a 2 secciones (landing, menú o catálogo)</li>
+                    <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>Formulario de contacto conectado a Google Sheets</li>
+                    <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>Reporte mensual básico</li>
+                    <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>1 actualización menor de contenido al mes</li>
+                    <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>Soporte técnico estándar vía mensaje</li>
+                    <li class="flex items-start gap-3 text-ink-muted"><i data-lucide="user" class="w-4 h-4 text-ink-muted shrink-0 mt-0.5"></i>1 especialista asignado</li>
+                </ul>
+
+                <a href="https://wa.me/5214425992262?text=Hola%20Ondae%2C%20quiero%20contratar%20el%20Plan%20Inicial%20para%20mi%20restaurante"
+                   target="_blank"
+                   class="btn-secondary w-full flex items-center justify-center gap-2 bg-lavender-light text-lavender-dark font-bold py-3.5 rounded-full">
+                    Contratar Servicio
+                </a>
+            </div>
+
+            <!-- PLAN CRECIMIENTO -->
+            <div class="bg-white rounded-[24px] border border-gray-100 shadow-soft p-8 flex flex-col h-full" data-aos="fade-up" data-aos-delay="100">
+                <p class="font-display font-700 text-lg mb-1">Plan Crecimiento</p>
+                <p class="text-ink-muted text-sm mb-6">Optimización visual y captación constante.</p>
+
+                <div class="font-display text-4xl font-800 mb-1">
+                    $2,700 <span class="text-base text-ink-muted font-medium">MXN / mes</span>
+                </div>
+                <p class="text-ink-muted text-xs mb-6">Sin permanencia forzosa</p>
+
+                <ul class="text-left flex-1 space-y-3 mb-8 text-sm">
+                    <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>Sitio web de hasta 3 secciones</li>
+                    <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>Panel de administración simplificado con métricas</li>
+                    <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>2 actualizaciones de contenido al mes</li>
+                    <li class="flex items-start gap-3"><i data-lucide="check" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>Soporte prioritario en horario laboral</li>
+                    <li class="flex items-start gap-3 text-ink-muted"><i data-lucide="users" class="w-4 h-4 text-ink-muted shrink-0 mt-0.5"></i>1 a 2 especialistas asignados</li>
+                </ul>
+
+                <a href="https://wa.me/5214425992262?text=Hola%20Ondae%2C%20quiero%20contratar%20el%20Plan%20Crecimiento%20para%20mi%20restaurante"
+                   target="_blank"
+                   class="btn-secondary w-full flex items-center justify-center gap-2 bg-lavender-light text-lavender-dark font-bold py-3.5 rounded-full">
+                    Contratar Servicio
+                </a>
+            </div>
+
+            <!-- PLAN GESTIÓN 360° (Destacado) -->
+            <div class="pricing-shine rounded-[28px] p-1 lg:-mt-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="relative bg-white rounded-[24px] p-8 flex flex-col h-full">
+                    <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-mint text-white text-xs sm:text-sm font-bold px-4 sm:px-5 py-1.5 rounded-full shadow-soft whitespace-nowrap">
+                        ⭐ Más Popular · Oferta Especial
+                    </span>
+
+                    <p class="font-display font-700 text-lg mb-1 mt-3">Plan Gestión 360°</p>
+                    <p class="text-ink-muted text-sm mb-6">El ecosistema digital completo de tu restaurante.</p>
+
+                    <p class="line-through text-ink-muted text-lg">$9,000 MXN / mes</p>
+                    <div class="font-display text-4xl sm:text-5xl font-800 my-1">
+                        $3,000 <span class="text-base text-ink-muted font-medium">MXN / mes</span>
+                    </div>
+                    <p class="text-xs text-coral-dark font-bold mb-5">50% OFF por pronto pago + descuento especial por recomendación</p>
+
+                    <!-- CONTADOR DE OFERTA -->
+                    <div class="bg-coral-light rounded-2xl p-4 mb-6">
+                        <p class="text-coral-dark text-xs font-bold text-center mb-3 leading-snug">
+                            🔥 Oferta de lanzamiento vence el Viernes 14 de Agosto. ¡Reserva tu lugar antes de que termine el tiempo!
+                        </p>
+                        <div id="countdown-timer" class="grid grid-cols-4 gap-2 text-center">
+                            <div class="bg-white rounded-xl py-2">
+                                <p id="cd-days" class="font-display font-800 text-xl leading-none">00</p>
+                                <p class="text-[10px] text-ink-muted mt-1 font-bold uppercase">Días</p>
+                            </div>
+                            <div class="bg-white rounded-xl py-2">
+                                <p id="cd-hours" class="font-display font-800 text-xl leading-none">00</p>
+                                <p class="text-[10px] text-ink-muted mt-1 font-bold uppercase">Hrs</p>
+                            </div>
+                            <div class="bg-white rounded-xl py-2">
+                                <p id="cd-minutes" class="font-display font-800 text-xl leading-none">00</p>
+                                <p class="text-[10px] text-ink-muted mt-1 font-bold uppercase">Min</p>
+                            </div>
+                            <div class="bg-white rounded-xl py-2">
+                                <p id="cd-seconds" class="font-display font-800 text-xl leading-none">00</p>
+                                <p class="text-[10px] text-ink-muted mt-1 font-bold uppercase">Seg</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="text-left flex-1 space-y-3 mb-8 text-sm">
+                        <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>Ecosistema web completo a medida (landing, catálogos, reservas)</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i><strong>Portal al cliente exclusivo</strong></li>
+                        <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>Integraciones avanzadas automatizadas en Google Sheets</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>Reporte mensual detallado + atención personalizada</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>Mantenimiento continuo y monitoreo 24/7</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>Actualizaciones de contenido programadas / ilimitadas</li>
+                        <li class="flex items-start gap-3"><i data-lucide="check-circle" class="w-4 h-4 text-mint-dark shrink-0 mt-0.5"></i>Soporte prioritario directo con el equipo</li>
+                        <li class="flex items-start gap-3 text-ink-muted"><i data-lucide="users" class="w-4 h-4 text-ink-muted shrink-0 mt-0.5"></i>Equipo completo Ondae</li>
+                    </ul>
+
+                    <a href="https://wa.me/5214425992262?text=Hola%20Ondae%2C%20quiero%20contratar%20el%20Plan%20Gesti%C3%B3n%20360%C2%B0%20para%20mi%20restaurante"
+                       target="_blank"
+                       class="btn-primary w-full flex items-center justify-center gap-2 text-white font-bold py-4 rounded-full">
+                        Contratar Servicio
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- LEAD MAGNET -->
+    <section class="mx-[5%] my-16 bg-lavender-light rounded-[28px] px-8 py-16 text-center" data-aos="fade-up">
+        <div class="max-w-xl mx-auto">
+            <i data-lucide="book-open" class="w-10 h-10 text-lavender-dark mx-auto mb-4"></i>
+            <h2 class="font-display text-2xl md:text-3xl font-800 mb-2">Recurso Gratuito para Restaurantes</h2>
+            <p class="text-ink-muted mb-8">Descarga nuestra guía rápida: <strong class="text-ink">"5 errores en tu menú que te están costando reservas todos los días"</strong>.</p>
+            <a href="https://wa.me/5214425992262?text=Hola%20Ondae,%20me%20gustaría%20recibir%20la%20Guía%20Gratuita%20en%20PDF" target="_blank"
+               class="btn-secondary inline-flex items-center gap-2 bg-white text-lavender-dark font-bold px-7 py-4 rounded-full shadow-soft">
+                Pedir Guía Gratuita por WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- TERMINOS Y CONDICIONES -->
+    <section id="garantia" class="px-[5%] py-16 bg-[#FAF9F6] text-sm text-ink-muted">
+        <div class="max-w-3xl mx-auto space-y-3" data-aos="fade-up">
+            <h3 class="font-display font-700 text-ink text-lg mb-2">Condiciones del Plan Gestión 360</h3>
+            <p>La tarifa de $3,000 MXN/mes aplica exclusivamente al cerrar el contrato en el mismo día de la propuesta y al proporcionar una recomendación directa. El esquema de pago es 50% de anticipo y 50% contra entrega. Plan válido para restaurantes ubicados en Querétaro.</p>
+        </div>
+    </section>
+
+    <!-- WHATSAPP FLOTANTE -->
+    <a href="https://wa.me/5214425992262?text=Hola%20Ondae,%20tengo%20una%20pregunta%20sobre%20el%20Plan%20Gestión%20360" target="_blank"
+       class="whatsapp-float fixed bottom-8 right-8 z-[1000] bg-[#25D366] text-white w-[60px] h-[60px] rounded-full flex items-center justify-center shadow-[0_10px_20px_rgba(37,211,102,0.35)]">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        AOS.init({ duration: 700, easing: 'ease-out-cubic', once: true, offset: 40 });
+        lucide.createIcons();
+
+        // ------------------------------------------------------------------
+        // CONTADOR REGRESIVO — Oferta Plan Gestión 360°
+        // Vence: Viernes 14 de Agosto de 2026, 23:59:59 (hora local del navegador)
+        // ------------------------------------------------------------------
+        function iniciarContador() {
+            const fechaLimite = new Date('2026-08-14T23:59:59').getTime();
+
+            const elDias = document.getElementById('cd-days');
+            const elHoras = document.getElementById('cd-hours');
+            const elMinutos = document.getElementById('cd-minutes');
+            const elSegundos = document.getElementById('cd-seconds');
+            if (!elDias) return; // la sección de precios no está en esta página
+
+            function actualizarContador() {
+                const ahora = new Date().getTime();
+                const restante = fechaLimite - ahora;
+
+                if (restante <= 0) {
+                    elDias.textContent = '00';
+                    elHoras.textContent = '00';
+                    elMinutos.textContent = '00';
+                    elSegundos.textContent = '00';
+                    clearInterval(intervalo);
+                    return;
+                }
+
+                const dias = Math.floor(restante / (1000 * 60 * 60 * 24));
+                const horas = Math.floor((restante % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutos = Math.floor((restante % (1000 * 60 * 60)) / (1000 * 60));
+                const segundos = Math.floor((restante % (1000 * 60)) / 1000);
+
+                elDias.textContent = String(dias).padStart(2, '0');
+                elHoras.textContent = String(horas).padStart(2, '0');
+                elMinutos.textContent = String(minutos).padStart(2, '0');
+                elSegundos.textContent = String(segundos).padStart(2, '0');
+            }
+
+            actualizarContador();
+            const intervalo = setInterval(actualizarContador, 1000);
+        }
+        iniciarContador();
+
+        new Swiper('.proyectos-swiper', {
+            loop: true,
+            autoplay: {
+                delay: 3500,
+                disableOnInteraction: false,
+            },
+            spaceBetween: 24,
+            pagination: {
+                el: '.proyectos-swiper .swiper-pagination',
+                clickable: true,
+            },
+            breakpoints: {
+                0:    { slidesPerView: 1 },
+                768:  { slidesPerView: 2 },
+                1024: { slidesPerView: 3 },
+            },
+        });
+    </script>
+</body>
+</html>
